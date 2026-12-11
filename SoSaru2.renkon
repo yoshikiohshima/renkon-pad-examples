@@ -24,10 +24,10 @@
 "id":"57",
 "width":712.4642007292628,
 "x":-987.9541543097959,
-"y":242.70331163808595}],["74",{"height":1320.233861826274,
+"y":242.70331163808595}],["74",{"height":1373.0655106215027,
 "id":"74",
-"width":935.5373494389846,
-"x":-1962.2728388706234,
+"width":937.6681385234042,
+"x":-1964.403627955043,
 "y":238.16304796871182}],["76",{"height":361.3205255646852,
 "id":"76",
 "width":648.2684169033992,
@@ -54,7 +54,7 @@
 "values":[["4",{"enabled":false,
 "id":"4"}],["13",{"enabled":false,
 "id":"13"}],["21",{"enabled":true,
-"id":"21"}],["56",{"enabled":false,
+"id":"21"}],["56",{"enabled":true,
 "id":"56"}],["57",{"enabled":true,
 "id":"57"}],["74",{"enabled":true,
 "id":"74"}],["76",{"enabled":true,
@@ -63,8 +63,8 @@
 "values":[["4","code"],["13","code"],["21","code"],["56","code"],["57","code"],["74","code"],["76","runner"]]}},
 "windows":["4","13","21","56","57","74","76"],
 "zIndex":{"map":{"__map":true,
-"values":[["4",106],["13",107],["21",111],["56",102],["57",109],["74",108],["76",110]]},
-"sorted":[["56",102],["4",106],["13",107],["74",108],["57",109],["76",110],["21",111]]}}
+"values":[["4",105],["13",106],["21",110],["56",111],["57",108],["74",107],["76",109]]},
+"sorted":[["4",105],["13",106],["74",107],["57",108],["76",109],["21",110],["56",111]]}}
 {__codeMap: true, value: [[`4`, `const setter = Events.receiver();
 
 function random() {
@@ -195,12 +195,12 @@ Switches adjecent to the one you click on also flip.
 
 const Tq = ((script) => import("tweeq"))(script);
 
-const {createApp, ref, reactive} = (() => import('vue'))(script);
+const {createApp, ref, reactive, computed} = (() => import('vue'))(script);
 
 document.body.style.height = "100%";
 document.body.parentNode.style.height = "100%";
 `],
-[`74`, `const Root = ((Tq, ref, reactive) => {
+[`74`, `const Root = ((Tq, ref, reactive, computed) => {
   return {
     components: Tq,
     setup() {
@@ -239,7 +239,9 @@ document.body.parentNode.style.height = "100%";
 
       const listeners = ref({setter: setterFunc});
 
-      return {values, listeners}
+      const allTrue = computed(() => values.reduce((a, b) => a && b, true));
+
+      return {values, listeners, allTrue}
     },
     template: \`
         <App>
@@ -254,10 +256,12 @@ document.body.parentNode.style.height = "100%";
                  @update:modelValue="value => listeners.setter(value, index)"
               />
             </div>
+            <h1 v-if="allTrue">You won!</h1>
+            <h1 v-else>Keep going!</h1>
         </App>
     \`,
   }
-})(Tq, ref, reactive);
+})(Tq, ref, reactive, computed);
 
 ((Root) => {
   const dom = document.createElement("div");
